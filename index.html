@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test – Calcul avec les nombres décimaux (6e) – Sid KHALIFA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bleu:#1f5fa8;
+  --bleu-fonce:#14437a;
+  --bleu-clair:#e6f0fb;
+  --orange:#f08a1c;
+  --orange-clair:#fff1de;
+  --violet:#7a4fa3;
+  --cyan:#1596b4;
+  --papier:#fdfcf8;
+  --encre:#1d2733;
+  --gris:#6b7785;
+  --trait:#d5dde8;
+  --vert:#1f9d55;
+  --vert-fond:#e3f6ea;
+  --rouge:#d33a3a;
+  --rouge-fond:#fde7e7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'Nunito','Century Gothic','Trebuchet MS',Verdana,sans-serif;
+  color:var(--encre);
+  background-color:var(--papier);
+  background-image:
+    linear-gradient(rgba(31,95,168,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(31,95,168,.07) 1px,transparent 1px);
+  background-size:24px 24px;
+  line-height:1.5;
+}
+.page{max-width:900px;margin:0 auto;padding:16px 16px 60px}
+
+/* En-tête */
+header.top{
+  background:#fff;
+  border:2px solid var(--bleu);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:5px 5px 0 var(--bleu);
+}
+.top-inner{display:flex;gap:22px;align-items:center;padding:16px 22px;flex-wrap:wrap}
+.top-inner img.logo{width:150px;height:auto;display:block;flex:0 0 auto}
+.top-inner h1{margin:0;font-size:1.75rem;line-height:1.2;color:var(--bleu-fonce);font-weight:900}
+.top-inner .sous{margin:6px 0 0;color:var(--gris);font-weight:600}
+.auteur{
+  display:inline-block;margin-top:10px;padding:5px 14px;
+  background:var(--orange);color:#fff;font-weight:800;border-radius:999px;font-size:.95rem;
+}
+.bandeau{background:var(--bleu);color:#fff;padding:9px 22px;font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* Identité + rappel */
+.carte{background:#fff;border:2px solid var(--trait);border-radius:12px;padding:14px 18px;margin-top:18px}
+.identite{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.identite label{font-weight:800;color:var(--bleu-fonce)}
+.identite input{font:inherit;padding:7px 10px;border:2px solid var(--trait);border-radius:8px;min-width:220px}
+.je-retiens{border-left:8px solid var(--orange);background:var(--orange-clair);border-radius:0 12px 12px 0;padding:12px 18px;margin-top:18px}
+.je-retiens h3{margin:0 0 4px;color:#b25f06;font-size:1.05rem}
+.je-retiens ul{margin:4px 0 0;padding-left:20px}
+.je-retiens li{margin:2px 0}
+
+/* Progression */
+.progress{position:sticky;top:0;z-index:10;background:rgba(253,252,248,.95);padding:8px 0;margin-top:14px;backdrop-filter:blur(3px)}
+.progress .barre{height:12px;background:#e4eaf2;border-radius:999px;overflow:hidden;border:1px solid var(--trait)}
+.progress .barre span{display:block;height:100%;width:0;background:var(--bleu);transition:width .3s}
+.progress small{display:block;text-align:right;color:var(--gris);font-weight:700;margin-top:2px}
+
+/* Sections */
+section.partie{margin-top:26px}
+section.partie > h2{
+  margin:0;padding:10px 18px;color:#fff;font-size:1.3rem;font-weight:900;
+  border-radius:12px 12px 0 0;display:flex;align-items:center;gap:10px;
+}
+section.partie > h2 .sym{background:#fff;border-radius:8px;width:34px;height:34px;display:grid;place-items:center;font-size:1.4rem;font-weight:900}
+.liste{background:#fff;border:2px solid var(--trait);border-top:none;border-radius:0 0 12px 12px;padding:6px 16px 12px}
+
+/* Questions */
+.q{display:flex;gap:14px;padding:14px 0;border-bottom:1.5px dashed var(--trait)}
+.q:last-child{border-bottom:none}
+.num{
+  flex:0 0 40px;height:40px;border-radius:8px;color:#fff;font-weight:900;font-size:1.15rem;
+  display:grid;place-items:center;align-self:flex-start;
+}
+.corps{flex:1;min-width:0}
+.enonce{margin:0 0 8px;font-size:1.08rem;font-weight:600}
+.etoiles{color:var(--orange);font-size:.85rem;letter-spacing:2px;margin-left:8px;white-space:nowrap}
+.calc{font-size:1.25rem;font-weight:800}
+.reponse{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.reponse input[type=text]{
+  font:inherit;font-weight:800;font-size:1.1rem;width:150px;padding:7px 10px;
+  border:2.5px solid var(--bleu);border-radius:8px;background:#fff;color:var(--encre);
+}
+.reponse input[type=text]:focus{outline:3px solid #9ec5f0;outline-offset:1px}
+.unite{font-weight:700;color:var(--gris)}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:6px 0 10px;max-width:620px}
+.options label{
+  display:flex;align-items:center;gap:8px;border:2.5px solid var(--bleu);border-radius:8px;padding:8px 12px;
+  font-weight:800;cursor:pointer;background:#fff;
+}
+.options label:hover{background:var(--bleu-clair)}
+.options input{accent-color:var(--bleu);width:18px;height:18px}
+button{font:inherit;font-weight:800;cursor:pointer;border-radius:8px;border:2px solid transparent;padding:7px 16px}
+button:focus-visible{outline:3px solid #9ec5f0;outline-offset:2px}
+.btn-verif{background:var(--bleu);color:#fff;border-color:var(--bleu-fonce)}
+.btn-verif:hover{background:var(--bleu-fonce)}
+
+/* Retour vert / rouge */
+.q.ok{background:var(--vert-fond);margin:0 -16px;padding-left:16px;padding-right:16px}
+.q.ko{background:var(--rouge-fond);margin:0 -16px;padding-left:16px;padding-right:16px}
+.q.ok input[type=text],.q.ok .options label.choisi{border-color:var(--vert);background:#c9eed7;color:#0f6a38}
+.q.ko input[type=text],.q.ko .options label.choisi{border-color:var(--rouge);background:#fbcfcf;color:#9c1f1f}
+.q.ok .num{background:var(--vert)!important}
+.q.ko .num{background:var(--rouge)!important}
+.fb{margin-top:8px;font-weight:800}
+.q.ok .fb{color:#0f6a38}
+.q.ko .fb{color:#9c1f1f}
+.expl{
+  display:none;margin-top:10px;background:#fff;border:2px solid var(--bleu);border-radius:10px;
+  padding:10px 14px;font-weight:600;
+}
+.expl.visible{display:block}
+.expl b.t{color:var(--bleu-fonce)}
+.expl .bonne{display:inline-block;background:var(--vert);color:#fff;padding:2px 10px;border-radius:6px;margin-bottom:4px}
+
+/* Actions bas de page */
+.actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.actions button{padding:12px 22px;font-size:1.05rem}
+.b-corriger{background:var(--orange);color:#fff;border-color:#c46c0a}
+.b-corriger:hover{background:#d97a10}
+.b-corrige{background:var(--bleu);color:#fff;border-color:var(--bleu-fonce)}
+.b-corrige:hover{background:var(--bleu-fonce)}
+.b-dl{background:#fff;color:var(--bleu-fonce);border-color:var(--bleu)}
+.b-dl:hover{background:var(--bleu-clair)}
+
+/* Résultats */
+#resultats{display:none;margin-top:26px;background:#fff;border:3px solid var(--bleu);border-radius:14px;overflow:hidden;box-shadow:5px 5px 0 var(--bleu)}
+#resultats.visible{display:block}
+#resultats h2{margin:0;background:var(--bleu);color:#fff;padding:10px 20px;font-size:1.3rem}
+.res-corps{padding:16px 20px}
+.score-global{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.score-global .note{font-size:2.6rem;font-weight:900;color:var(--bleu-fonce)}
+.score-global .niveau{font-weight:800;font-size:1.15rem;padding:6px 16px;border-radius:999px;color:#fff}
+.ligne{display:grid;grid-template-columns:130px 1fr 60px;gap:10px;align-items:center;margin:10px 0}
+.ligne .nom{font-weight:800}
+.ligne .jauge{height:16px;background:#e4eaf2;border-radius:999px;overflow:hidden}
+.ligne .jauge span{display:block;height:100%;border-radius:999px}
+.ligne .val{font-weight:900;text-align:right}
+.diag{margin-top:14px;display:grid;gap:10px}
+.diag div{border-radius:10px;padding:10px 14px;font-weight:600}
+.diag .fort{background:var(--vert-fond);border-left:6px solid var(--vert)}
+.diag .faible{background:var(--rouge-fond);border-left:6px solid var(--rouge)}
+.diag .moyen{background:var(--orange-clair);border-left:6px solid var(--orange)}
+.diag h4{margin:0 0 3px}
+
+footer{margin-top:34px;text-align:center;color:var(--gris);font-weight:700;font-size:.9rem}
+
+@media (max-width:560px){
+  .top-inner{justify-content:center;text-align:center}
+  .top-inner h1{font-size:1.4rem}
+  .ligne{grid-template-columns:90px 1fr 48px}
+  .q{gap:10px}
+}
+@media print{
+  .progress,.actions,.btn-verif{display:none!important}
+  body{background:#fff}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+  <div class="top-inner">
+    <img class="logo" src="data:image/jpeg;base64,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" alt="Logo Fransid – Professeur de français">
+    <div>
+      <h1>Test de connaissances : calculer avec les nombres décimaux</h1>
+      <p class="sous">Mathématiques – Classe de 6<sup>e</sup> – Addition, soustraction, multiplication, division</p>
+      <span class="auteur">Exercice de Sid KHALIFA</span>
+    </div>
+  </div>
+  <div class="bandeau"><span>20 questions</span><span>Durée conseillée : 40 minutes</span><span>Calculatrice interdite</span></div>
+</header>
+
+<div class="carte identite">
+  <label for="prenom">Nom et prénom :</label>
+  <input id="prenom" type="text" placeholder="Ton nom et prénom" autocomplete="name">
+</div>
+
+<div class="je-retiens">
+  <h3>Consignes</h3>
+  <ul>
+    <li>Écris tes réponses avec une virgule (exemple : 12,5). Les unités sont déjà indiquées.</li>
+    <li>Clique sur <b>Vérifier</b> pour valider une question : elle devient <b style="color:var(--vert)">verte</b> si elle est juste, <b style="color:var(--rouge)">rouge</b> si elle est fausse. Une réponse validée ne peut plus être modifiée.</li>
+    <li>À la fin, clique sur <b>Corriger mon test</b> pour obtenir ton bilan, puis sur <b>Corrigé avec explications</b>.</li>
+    <li>Niveau des questions : ★ de base, ★★ application, ★★★ piège ou raisonnement.</li>
+  </ul>
+</div>
+
+<div class="progress" aria-live="polite">
+  <div class="barre"><span id="barre"></span></div>
+  <small id="compteur">0 / 20 questions validées</small>
+</div>
+
+<main id="questions"></main>
+
+<div class="actions">
+  <button class="b-corriger" id="btnCorriger">Corriger mon test</button>
+  <button class="b-corrige" id="btnCorrige">Corrigé avec explications</button>
+  <button class="b-dl" id="btnDlExo">Télécharger l'exercice (HTML)</button>
+  <button class="b-dl" id="btnDlRes">Télécharger mon résultat</button>
+</div>
+
+<section id="resultats" aria-live="polite">
+  <h2>Mon bilan</h2>
+  <div class="res-corps" id="resCorps"></div>
+</section>
+
+<footer>Exercice de Sid KHALIFA – Fransid, professeur de français</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var SOURCE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+var OPS = {
+  add:{nom:"Addition",sym:"+",couleur:"#1f5fa8",conseil:"Revois l'alignement des virgules et les retenues (10 dixièmes = 1 unité)."},
+  sou:{nom:"Soustraction",sym:"−",couleur:"#f08a1c",conseil:"Complète avec des zéros (15 = 15,00) et pose bien la soustraction en colonnes, virgule sous virgule."},
+  mul:{nom:"Multiplication",sym:"×",couleur:"#7a4fa3",conseil:"Multiplie comme avec des entiers, puis place la virgule : autant de décimales que dans les deux facteurs réunis."},
+  div:{nom:"Division",sym:"÷",couleur:"#1596b4",conseil:"Revois les divisions décimales : on peut continuer une division en ajoutant des zéros, et on peut multiplier dividende et diviseur par 10 ou 100."}
+};
+
+/* t = type (num/qcm), n = niveau, pb = problème */
+var Q = [
+ /* ADDITION */
+ {op:"add",n:1,t:"num",q:"Calcule : <span class='calc'>3,4 + 5,2 =</span>",a:8.6,aff:"8,6",
+  e:"On additionne dixièmes avec dixièmes : 4 + 2 = 6 dixièmes, puis 3 + 5 = 8 unités. Résultat : 8,6."},
+ {op:"add",n:2,t:"num",q:"Calcule : <span class='calc'>12,75 + 8,5 =</span>",a:21.25,aff:"21,25",
+  e:"On aligne les virgules en écrivant 8,50. Alors 12,75 + 8,50 = 21,25. Un zéro à droite de la partie décimale ne change pas la valeur du nombre."},
+ {op:"add",n:2,t:"num",q:"Calcule : <span class='calc'>0,8 + 0,45 + 2 =</span>",a:3.25,aff:"3,25",
+  e:"On écrit 0,80 + 0,45 + 2,00. Les centièmes : 0 + 5 = 5. Les dixièmes : 8 + 4 = 12 dixièmes, soit 1 unité et 2 dixièmes. Les unités : 1 + 2 = 3. Résultat : 3,25."},
+ {op:"add",n:3,t:"qcm",q:"Quel est le résultat de <span class='calc'>7,9 + 2,1</span> ?",opts:["9","9,10","10","9,1"],a:2,aff:"10",
+  e:"9 dixièmes + 1 dixième = 10 dixièmes = 1 unité. Donc 7 + 2 + 1 = 10. Écrire 9,10 est une erreur classique : on ne peut pas avoir 10 dixièmes dans la partie décimale."},
+ {op:"add",n:2,t:"num",pb:true,q:"<b>Problème.</b> Léa achète un cahier à 3,85 € et un stylo à 1,60 €. Combien dépense-t-elle en tout ?",a:5.45,aff:"5,45",unite:"€",
+  e:"Il faut additionner les deux prix : 3,85 + 1,60 = 5,45. Léa dépense 5,45 €."},
+ /* SOUSTRACTION */
+ {op:"sou",n:1,t:"num",q:"Calcule : <span class='calc'>9,7 − 4,3 =</span>",a:5.4,aff:"5,4",
+  e:"9,7 − 4,3 : 7 dixièmes − 3 dixièmes = 4 dixièmes ; 9 − 4 = 5 unités. Résultat : 5,4."},
+ {op:"sou",n:2,t:"num",q:"Calcule : <span class='calc'>15 − 6,25 =</span>",a:8.75,aff:"8,75",
+  e:"On écrit 15 sous la forme 15,00 puis on pose 15,00 − 6,25 = 8,75. Vérification : 8,75 + 6,25 = 15."},
+ {op:"sou",n:2,t:"qcm",q:"Quel est le résultat de <span class='calc'>4,2 − 1,85</span> ?",opts:["2,35","3,35","2,45","2,65"],a:0,aff:"2,35",
+  e:"On écrit 4,20 − 1,85 = 2,35. Vérification : 2,35 + 1,85 = 4,20. L'erreur fréquente est de soustraire « le plus petit chiffre du plus grand » sans tenir compte des retenues."},
+ {op:"sou",n:3,t:"num",q:"Calcule : <span class='calc'>100 − 0,01 =</span>",a:99.99,aff:"99,99",
+  e:"0,01 est un centième. 100 − 0,01 = 99,99. Vérification : 99,99 + 0,01 = 100."},
+ {op:"sou",n:2,t:"num",pb:true,q:"<b>Problème.</b> Une corde mesure 12,5 m. On en coupe 4,75 m. Quelle longueur de corde reste-t-il ?",a:7.75,aff:"7,75",unite:"m",
+  e:"Il reste 12,50 − 4,75 = 7,75. Il reste 7,75 m de corde."},
+ /* MULTIPLICATION */
+ {op:"mul",n:1,t:"num",q:"Calcule : <span class='calc'>3,2 × 4 =</span>",a:12.8,aff:"12,8",
+  e:"On calcule 32 × 4 = 128. Comme 3,2 a une seule décimale, le résultat a une décimale : 12,8."},
+ {op:"mul",n:3,t:"qcm",q:"Quel est le résultat de <span class='calc'>0,5 × 0,6</span> ?",opts:["3","0,3","0,03","30"],a:1,aff:"0,3",
+  e:"5 × 6 = 30. Il y a 1 + 1 = 2 décimales au total, donc 0,30 = 0,3. Ne confonds pas avec l'addition : 0,5 × 0,6 est plus petit que 0,5."},
+ {op:"mul",n:2,t:"num",q:"Calcule : <span class='calc'>4,76 × 100 =</span>",a:476,aff:"476",
+  e:"Multiplier par 100 décale la virgule de 2 rangs vers la droite : 4,76 devient 476."},
+ {op:"mul",n:3,t:"num",q:"Calcule : <span class='calc'>2,4 × 1,5 =</span>",a:3.6,aff:"3,6",
+  e:"24 × 15 = 360. Il y a 1 + 1 = 2 décimales au total, donc 3,60 = 3,6."},
+ {op:"mul",n:2,t:"num",pb:true,q:"<b>Problème.</b> 1 kg de pommes coûte 2,40 €. Quel est le prix de 3,5 kg de pommes ?",a:8.4,aff:"8,4",unite:"€",
+  e:"Prix = 2,40 × 3,5. On calcule 240 × 35 = 8 400, puis on place la virgule (2 décimales au total) : 8,40 €, soit 8,4 €."},
+ /* DIVISION */
+ {op:"div",n:1,t:"num",q:"Calcule : <span class='calc'>7,2 ÷ 3 =</span>",a:2.4,aff:"2,4",
+  e:"72 dixièmes ÷ 3 = 24 dixièmes, soit 2,4. Vérification : 2,4 × 3 = 7,2."},
+ {op:"div",n:2,t:"num",q:"Calcule : <span class='calc'>45,6 ÷ 10 =</span>",a:4.56,aff:"4,56",
+  e:"Diviser par 10 décale la virgule d'un rang vers la gauche : 45,6 devient 4,56."},
+ {op:"div",n:3,t:"num",q:"Calcule (le quotient est un nombre décimal) : <span class='calc'>9 ÷ 4 =</span>",a:2.25,aff:"2,25",
+  e:"9 = 2 × 4 + 1. Il reste 1, soit 10 dixièmes : 10 ÷ 4 = 2 dixièmes, reste 2 dixièmes = 20 centièmes ; 20 ÷ 4 = 5 centièmes. Quotient : 2,25. Vérification : 2,25 × 4 = 9."},
+ {op:"div",n:3,t:"qcm",q:"Quel est le résultat de <span class='calc'>8,4 ÷ 0,2</span> ?",opts:["4,2","42","0,42","420"],a:1,aff:"42",
+  e:"On multiplie le dividende et le diviseur par 10 sans changer le quotient : 8,4 ÷ 0,2 = 84 ÷ 2 = 42. Vérification : 42 × 0,2 = 8,4."},
+ {op:"div",n:3,t:"num",pb:true,q:"<b>Problème.</b> On verse 7,5 L de jus dans des bouteilles de 0,75 L, toutes pleines. Combien de bouteilles peut-on remplir ?",a:10,aff:"10",unite:"bouteilles",
+  e:"Il faut calculer 7,5 ÷ 0,75. On multiplie les deux nombres par 100 : 750 ÷ 75 = 10. On remplit 10 bouteilles."}
+];
+
+var etat = new Array(Q.length);   // true / false / null
+var verrou = new Array(Q.length);
+var ordreOps = ["add","sou","mul","div"];
+var conteneur = document.getElementById("questions");
+
+function etoiles(n){ return "★".repeat(n) + "☆".repeat(3-n); }
+
+/* Construction des questions */
+var compteur = 0;
+ordreOps.forEach(function(op){
+  var sec = document.createElement("section");
+  sec.className = "partie";
+  sec.innerHTML = "<h2 style='background:"+OPS[op].couleur+"'><span class='sym' style='color:"+OPS[op].couleur+"'>"+OPS[op].sym+"</span>"+OPS[op].nom+" de nombres décimaux</h2><div class='liste'></div>";
+  var liste = sec.querySelector(".liste");
+  Q.forEach(function(q,i){
+    if(q.op !== op) return;
+    var h = "<article class='q' id='q"+i+"'>";
+    h += "<div class='num' style='background:"+OPS[op].couleur+"'>"+(i+1)+"</div><div class='corps'>";
+    h += "<p class='enonce'>"+q.q+"<span class='etoiles' title='Niveau "+q.n+"'>"+etoiles(q.n)+"</span></p>";
+    if(q.t === "num"){
+      h += "<div class='reponse'><input type='text' inputmode='decimal' autocomplete='off' id='in"+i+"' aria-label='Réponse question "+(i+1)+"' placeholder='ta réponse'>";
+      if(q.unite) h += "<span class='unite'>"+q.unite+"</span>";
+      h += "<button class='btn-verif' data-i='"+i+"'>Vérifier</button></div>";
+    } else {
+      h += "<div class='options' role='radiogroup'>";
+      q.opts.forEach(function(o,k){
+        h += "<label><input type='radio' name='r"+i+"' value='"+k+"'> "+o+"</label>";
+      });
+      h += "</div><button class='btn-verif' data-i='"+i+"'>Vérifier</button>";
+    }
+    h += "<div class='fb' id='fb"+i+"'></div>";
+    h += "<div class='expl' id='ex"+i+"'><span class='bonne'>Bonne réponse : "+q.aff+(q.unite?" "+q.unite:"")+"</span><br><b class='t'>Explication :</b> "+q.e+"</div>";
+    h += "</div></article>";
+    liste.insertAdjacentHTML("beforeend", h);
+  });
+  conteneur.appendChild(sec);
+});
+
+/* Lecture / analyse des réponses */
+function lireNombre(txt){
+  var s = String(txt).replace(/\s/g,"").replace(",",".").replace(/[^0-9.\-]/g,"");
+  if(!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
+  return parseFloat(s);
+}
+function reponseDonnee(i){
+  var q = Q[i];
+  if(q.t === "num"){
+    var v = document.getElementById("in"+i).value.trim();
+    return v === "" ? null : v;
+  }
+  var r = document.querySelector("input[name='r"+i+"']:checked");
+  return r ? parseInt(r.value,10) : null;
+}
+function verifier(i, forceVide){
+  if(verrou[i]) return true;
+  var q = Q[i], rep = reponseDonnee(i);
+  var carte = document.getElementById("q"+i), fb = document.getElementById("fb"+i);
+  if(rep === null && !forceVide){
+    fb.textContent = "Écris ou choisis une réponse avant de vérifier.";
+    fb.style.color = "var(--orange)";
+    return false;
+  }
+  var juste = false;
+  if(rep !== null){
+    if(q.t === "num"){ var n = lireNombre(rep); juste = !isNaN(n) && Math.abs(n - q.a) < 1e-9; }
+    else juste = (rep === q.a);
+  }
+  etat[i] = juste; verrou[i] = true;
+  carte.classList.add(juste ? "ok" : "ko");
+  fb.style.color = "";
+  fb.textContent = juste ? "✔ Bonne réponse !" : (rep === null ? "✘ Question sans réponse." : "✘ Réponse fausse.");
+  if(q.t === "num") document.getElementById("in"+i).disabled = true;
+  else carte.querySelectorAll("input[type=radio]").forEach(function(r){
+    r.disabled = true;
+    if(r.checked) r.parentNode.classList.add("choisi");
+  });
+  var b = carte.querySelector(".btn-verif"); if(b) b.disabled = true;
+  majProgression();
+  return true;
+}
+function majProgression(){
+  var n = verrou.filter(Boolean).length;
+  document.getElementById("barre").style.width = (n/Q.length*100)+"%";
+  document.getElementById("compteur").textContent = n+" / "+Q.length+" questions validées";
+}
+
+conteneur.addEventListener("click", function(e){
+  var b = e.target.closest(".btn-verif"); if(!b) return;
+  verifier(parseInt(b.getAttribute("data-i"),10), false);
+});
+conteneur.addEventListener("keydown", function(e){
+  if(e.key === "Enter" && e.target.matches("input[type=text]")){
+    e.preventDefault();
+    verifier(parseInt(e.target.id.replace("in",""),10), false);
+  }
+});
+
+/* Bilan */
+function niveauGlobal(p){
+  if(p >= 18) return {txt:"Maîtrise solide", c:"#1f9d55"};
+  if(p >= 14) return {txt:"Acquis", c:"#1f5fa8"};
+  if(p >= 10) return {txt:"En cours d'acquisition", c:"#f08a1c"};
+  return {txt:"Fragile : à retravailler", c:"#d33a3a"};
+}
+var dernier = null;
+function corrigerTout(){
+  for(var i=0;i<Q.length;i++) verifier(i, true);
+  var total = etat.filter(Boolean).length;
+  var par = {}, pb = 0, pbTot = 0, niv = {1:[0,0],2:[0,0],3:[0,0]};
+  ordreOps.forEach(function(o){ par[o] = [0,0]; });
+  Q.forEach(function(q,i){
+    par[q.op][1]++; if(etat[i]) par[q.op][0]++;
+    niv[q.n][1]++; if(etat[i]) niv[q.n][0]++;
+    if(q.pb){ pbTot++; if(etat[i]) pb++; }
+  });
+  var g = niveauGlobal(total);
+  var h = "<div class='score-global'><div class='note'>"+total+" / 20</div><div class='niveau' style='background:"+g.c+"'>"+g.txt+"</div></div>";
+  h += "<h3>Résultats par opération</h3>";
+  ordreOps.forEach(function(o){
+    var s = par[o][0], p = s/par[o][1]*100;
+    h += "<div class='ligne'><div class='nom'>"+OPS[o].nom+"</div><div class='jauge'><span style='width:"+p+"%;background:"+OPS[o].couleur+"'></span></div><div class='val'>"+s+" / "+par[o][1]+"</div></div>";
+  });
+  h += "<div class='ligne'><div class='nom'>Problèmes</div><div class='jauge'><span style='width:"+(pb/pbTot*100)+"%;background:#444'></span></div><div class='val'>"+pb+" / "+pbTot+"</div></div>";
+  h += "<h3>Par niveau de difficulté</h3>";
+  [1,2,3].forEach(function(n){
+    h += "<div class='ligne'><div class='nom'>"+etoiles(n)+"</div><div class='jauge'><span style='width:"+(niv[n][0]/niv[n][1]*100)+"%;background:#f08a1c'></span></div><div class='val'>"+niv[n][0]+" / "+niv[n][1]+"</div></div>";
+  });
+  var forts = [], moyens = [], faibles = [], conseils = [];
+  ordreOps.forEach(function(o){
+    var s = par[o][0];
+    if(s >= 4) forts.push(OPS[o].nom);
+    else if(s === 3) moyens.push(OPS[o].nom);
+    else { faibles.push(OPS[o].nom); conseils.push("<b>"+OPS[o].nom+" :</b> "+OPS[o].conseil); }
+  });
+  h += "<h3>Diagnostic</h3><div class='diag'>";
+  h += "<div class='fort'><h4>Points forts</h4>"+(forts.length?forts.join(", "):"Aucune opération n'est encore pleinement maîtrisée : reprends-les une par une.")+"</div>";
+  if(moyens.length) h += "<div class='moyen'><h4>À consolider</h4>"+moyens.join(", ")+"</div>";
+  h += "<div class='faible'><h4>Lacunes à travailler</h4>"+(faibles.length?conseils.join("<br>"):"Aucune lacune importante détectée. Continue avec des problèmes plus complexes !")+"</div>";
+  if(niv[3][0]/niv[3][1] < .5 && total >= 10) h += "<div class='moyen'><h4>Questions pièges</h4>Les calculs de base sont là, mais les cas particuliers (retenues dans les décimales, multiplication de deux décimaux, division par un décimal) demandent encore de l'entraînement.</div>";
+  if(pb/pbTot < .5) h += "<div class='moyen'><h4>Problèmes</h4>Pour choisir la bonne opération, souligne les données, fais un schéma et estime d'abord l'ordre de grandeur du résultat.</div>";
+  h += "</div>";
+  document.getElementById("resCorps").innerHTML = h;
+  var r = document.getElementById("resultats"); r.classList.add("visible");
+  dernier = {total:total, par:par, pb:pb, pbTot:pbTot, niveau:g.txt, forts:forts, faibles:faibles, moyens:moyens};
+  return r;
+}
+
+document.getElementById("btnCorriger").addEventListener("click", function(){
+  corrigerTout().scrollIntoView({behavior:"smooth", block:"start"});
+});
+document.getElementById("btnCorrige").addEventListener("click", function(){
+  corrigerTout();
+  document.querySelectorAll(".expl").forEach(function(x){ x.classList.add("visible"); });
+  document.getElementById("q0").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* Téléchargements */
+function telecharger(nom, contenu, type){
+  var blob = new Blob([contenu], {type:type});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = nom;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 300);
+}
+document.getElementById("btnDlExo").addEventListener("click", function(){
+  telecharger("test_nombres_decimaux_6e_Sid_KHALIFA.html", SOURCE, "text/html;charset=utf-8");
+});
+document.getElementById("btnDlRes").addEventListener("click", function(){
+  if(!dernier) corrigerTout();
+  var nom = document.getElementById("prenom").value.trim() || "(non renseigné)";
+  var t = "TEST – CALCUL AVEC LES NOMBRES DÉCIMAUX (6e)\nExercice de Sid KHALIFA\n\nÉlève : "+nom+"\nDate : "+new Date().toLocaleDateString("fr-FR")+"\n\n";
+  t += "Score : "+dernier.total+" / 20 – "+dernier.niveau+"\n\n";
+  ordreOps.forEach(function(o){ t += OPS[o].nom+" : "+dernier.par[o][0]+" / "+dernier.par[o][1]+"\n"; });
+  t += "Problèmes : "+dernier.pb+" / "+dernier.pbTot+"\n\n";
+  t += "Points forts : "+(dernier.forts.join(", ") || "aucun")+"\n";
+  t += "À consolider : "+(dernier.moyens.join(", ") || "aucun")+"\n";
+  t += "Lacunes : "+(dernier.faibles.join(", ") || "aucune")+"\n\nDétail :\n";
+  Q.forEach(function(q,i){ t += "Q"+(i+1)+" ("+OPS[q.op].nom+") : "+(etat[i] ? "juste" : "faux – réponse attendue : "+q.aff)+"\n"; });
+  telecharger("resultat_test_decimaux.txt", t, "text/plain;charset=utf-8");
+});
+
+majProgression();
+})();
+</script>
+</body>
+</html>
